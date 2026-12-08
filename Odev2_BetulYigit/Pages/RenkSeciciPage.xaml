@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Odev2_BetulYigit.Pages.RenkSeciciPage"
+             x:Name="sayfaRenk"
+             Title="Renk Seçici">
+
+    <VerticalStackLayout Padding="20" VerticalOptions="Center">
+
+        <!-- Arka plan değiştiğinde yazıların okunabilir kalması için beyaz kontrol kartı -->
+        <Border StrokeShape="RoundRectangle 20" BackgroundColor="White" Padding="22" StrokeThickness="0">
+            <Border.Shadow>
+                <Shadow Brush="Black" Offset="0,4" Radius="12" Opacity="0.2" />
+            </Border.Shadow>
+
+            <VerticalStackLayout Spacing="15">
+                <Label Text="RGB Renk Oluşturucu" FontSize="20" FontAttributes="Bold" TextColor="#1E293B" HorizontalOptions="Center" />
+
+                <!-- Kırmızı (Red) -->
+                <Grid ColumnDefinitions="*, Auto">
+                    <Label Text="Kırmızı (R)" FontAttributes="Bold" TextColor="#DC2626" />
+                    <Label x:Name="lblRed" Grid.Column="1" Text="0" FontAttributes="Bold" TextColor="#DC2626" />
+                </Grid>
+                <Slider x:Name="sldRed" Minimum="0" Maximum="255" Value="75"
+                        ThumbColor="#DC2626" MinimumTrackColor="#DC2626"
+                        ValueChanged="RenkDegisti" />
+
+                <!-- Yeşil (Green) -->
+                <Grid ColumnDefinitions="*, Auto">
+                    <Label Text="Yeşil (G)" FontAttributes="Bold" TextColor="#16A34A" />
+                    <Label x:Name="lblGreen" Grid.Column="1" Text="0" FontAttributes="Bold" TextColor="#16A34A" />
+                </Grid>
+                <Slider x:Name="sldGreen" Minimum="0" Maximum="255" Value="130"
+                        ThumbColor="#16A34A" MinimumTrackColor="#16A34A"
+                        ValueChanged="RenkDegisti" />
+
+                <!-- Mavi (Blue) -->
+                <Grid ColumnDefinitions="*, Auto">
+                    <Label Text="Mavi (B)" FontAttributes="Bold" TextColor="#2563EB" />
+                    <Label x:Name="lblBlue" Grid.Column="1" Text="0" FontAttributes="Bold" TextColor="#2563EB" />
+                </Grid>
+                <Slider x:Name="sldBlue" Minimum="0" Maximum="255" Value="210"
+                        ThumbColor="#2563EB" MinimumTrackColor="#2563EB"
+                        ValueChanged="RenkDegisti" />
+
+                <!-- Hex Kodu Gösterimi -->
+                <Border StrokeShape="RoundRectangle 10" BackgroundColor="#F1F5F9" Padding="12" Margin="0,5">
+                    <Label x:Name="lblHexKod"
+                           Text="#4B82D2"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="#0F172A"
+                           HorizontalOptions="Center" />
+                </Border>
+
+                <!-- Butonlar -->
+                <Grid ColumnDefinitions="*, *" ColumnSpacing="12">
+                    <Button Grid.Column="0"
+                            Text="Kopyala"
+                            BackgroundColor="#0F172A"
+                            TextColor="White"
+                            CornerRadius="10"
+                            Clicked="BtnKopyala_Clicked" />
+
+                    <Button Grid.Column="1"
+                            Text="Rastgele Renk"
+                            BackgroundColor="#6366F1"
+                            TextColor="White"
+                            CornerRadius="10"
+                            Clicked="BtnRastgele_Clicked" />
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+    </VerticalStackLayout>
+</ContentPage>

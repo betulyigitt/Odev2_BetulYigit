@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Odev2_BetulYigit.Pages.AnaSayfa"
+             Title="Ana Sayfa"
+             BackgroundColor="#F4F6F9">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="20" VerticalOptions="Center">
+
+            <!-- Profil Kartı -->
+            <Border StrokeShape="RoundRectangle 20"
+                    StrokeThickness="0"
+                    BackgroundColor="White"
+                    Padding="25">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="0,4" Radius="12" Opacity="0.1" />
+                </Border.Shadow>
+
+                <VerticalStackLayout Spacing="15" HorizontalOptions="Center">
+                    <!-- Yuvarlak Profil Resmi -->
+                    <Border StrokeShape="RoundRectangle 75"
+                            Stroke="#3B82F6"
+                            StrokeThickness="3"
+                            HeightRequest="150"
+                            WidthRequest="150"
+                            HorizontalOptions="Center">
+                        <Image Source="profil.jpg"
+                               Aspect="AspectFill"
+                               HeightRequest="150"
+                               WidthRequest="150" />
+                    </Border>
+
+                    <!-- Ad Soyad -->
+                    <Label Text="Betül Yiğit"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="#1E293B"
+                           HorizontalOptions="Center" />
+
+                    <!-- Bölüm ve Ödev Bilgisi -->
+                    <Label Text="Bartın Üniversitesi - Bilgisayar Mühendisliği"
+                           FontSize="15"
+                           TextColor="#64748B"
+                           HorizontalTextAlignment="Center" />
+
+                    <BoxView HeightRequest="1" Color="#E2E8F0" Margin="0,5" />
+
+                    <Label Text="BSM352 - Görsel Programlama"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#3B82F6"
+                           HorizontalOptions="Center" />
+
+                    <Label Text="ÖDEV 2"
+                           FontSize="14"
+                           TextColor="#475569"
+                           HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
